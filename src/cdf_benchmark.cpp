@@ -93,6 +93,24 @@ CDFBenchmarkSummary summarizeCDFSamples(const std::vector<CDFBenchmarkSample>& s
 }
 
 
+bool isCDFAccepted(
+    const CDFAccuracySummary& accuracy,
+    double maximumAllowedAbsoluteError) {
+
+    if (!std::isfinite(maximumAllowedAbsoluteError)
+        || maximumAllowedAbsoluteError < 0.0) {
+        throw std::invalid_argument(
+            "Maximum allowed CDF error must be finite and nonnegative");
+    }
+
+    return accuracy.outputsInRange
+        && accuracy.monotonic
+        && std::isfinite(accuracy.maximumAbsoluteError)
+        && accuracy.maximumAbsoluteError
+            <= maximumAllowedAbsoluteError;
+}
+
+
 void displayCDFComparisonHeader() {
     constexpr int nameWidth = 24;
     constexpr int numberWidth = 15;
@@ -109,7 +127,7 @@ void displayCDFComparisonHeader() {
               << std::setw(numberWidth) << "Max error"
               << std::setw(numberWidth) << "Mean error"
               << std::setw(numberWidth) << "RMSE"
-              << std::setw(validWidth) << "Valid"
+              << std::setw(validWidth) << "Accepted"
               << '\n'
               << std::string(tableWidth, '-')
               << '\n';
@@ -120,7 +138,8 @@ void displayCDFComparisonHeader() {
 void displayCDFComparison(std::string_view name,
     const CDFBenchmarkSummary& benchmark,
     const CDFAccuracySummary& accuracy,
-    double referenceEvaluationsPerSecond) {
+    double referenceEvaluationsPerSecond,
+    double maximumAllowedAbsoluteError) {
 
     if (referenceEvaluationsPerSecond <= 0.0) {
         throw std::invalid_argument(
@@ -139,9 +158,10 @@ void displayCDFComparison(std::string_view name,
         benchmark.medianEvaluationsPerSecond
         / 1'000'000.0;
 
-    const bool valid =
-        accuracy.outputsInRange
-        && accuracy.monotonic;
+    const bool accepted =
+        isCDFAccepted(
+            accuracy,
+            maximumAllowedAbsoluteError);
 
     std::cout << std::left
               << std::setw(nameWidth) << name
@@ -161,7 +181,7 @@ void displayCDFComparison(std::string_view name,
               << std::setw(numberWidth)
               << accuracy.rootMeanSquaredError
               << std::setw(validWidth)
-              << (valid ? "yes" : "no")
+              << (accepted ? "yes" : "no")
               << '\n'
               << std::defaultfloat;
 

@@ -398,6 +398,22 @@ int main() {
         return 1;
     }
 
+    constexpr double maximumAllowedCDFError = 4.35e-7;
+
+    if (!isCDFAccepted(
+            referenceAccuracy,
+            maximumAllowedCDFError)) {
+        std::cerr << "Reference CDF should be accepted\n";
+        return 1;
+    }
+
+    if (isCDFAccepted(
+            outOfRangeAccuracy,
+            maximumAllowedCDFError)) {
+        std::cerr << "Out-of-range CDF should be rejected\n";
+        return 1;
+    }
+
 
     return 0;
 }

@@ -112,6 +112,10 @@ CDFAccuracySummary measureCDFAccuracy(const std::vector<double>& inputs) {
 
 CDFBenchmarkSummary summarizeCDFSamples(const std::vector<CDFBenchmarkSample>& samples);
 
+bool isCDFAccepted(
+    const CDFAccuracySummary& accuracy,
+    double maximumAllowedAbsoluteError);
+
 template <auto CDFFunction> std::vector<CDFBenchmarkSample> benchmarkCDF(
     const std::vector<double>& inputs,
     std::size_t timedRuns)
@@ -180,7 +184,8 @@ void displayCDFComparisonHeader();
 void displayCDFComparison(std::string_view name, 
     const CDFBenchmarkSummary& benchmark,
     const CDFAccuracySummary& accuracy,
-    double referenceEvaluationsPerSecond);
+    double referenceEvaluationsPerSecond,
+    double maximumAllowedAbsoluteError);
 
 
 std::vector<double> generateCDFInputs(

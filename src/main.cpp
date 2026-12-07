@@ -60,11 +60,27 @@ int main() {
         measureCDFAccuracy<
             normalCDF::abramowitzStegun,
             normalCDF::reference>(cdfInputs);
+
+    // $0.0001 per share is $0.01 for a 100-share contract.
+    constexpr double maximumAllowedPriceError = 0.0001;
+
+    // Conservative bound for the current generated workload:
+    // maximum spot 110 plus maximum strike 120.
+    constexpr double maximumPricingScale = 230.0;
+
+    constexpr double maximumAllowedCDFError =
+        maximumAllowedPriceError
+        / maximumPricingScale;
     
 
     std::cout << "\nNormal CDF comparison\n"
               << "Inputs: " << cdfInputs.size()
-              << " from -8 to 8\n\n";
+              << " from -8 to 8\n"
+              << "Maximum accepted CDF error: "
+              << std::scientific
+              << maximumAllowedCDFError
+              << std::defaultfloat
+              << "\n\n";
 
     displayCDFComparisonHeader();
 
@@ -72,13 +88,15 @@ int main() {
         "std::erfc reference",
         referenceBenchmark,
         referenceAccuracy,
-        referenceBenchmark.medianEvaluationsPerSecond);
+        referenceBenchmark.medianEvaluationsPerSecond,
+        maximumAllowedCDFError);
     
     displayCDFComparison(
         "Abramowitz-Stegun",
         approximationBenchmark,
         approximationAccuracy,
-        referenceBenchmark.medianEvaluationsPerSecond);
+        referenceBenchmark.medianEvaluationsPerSecond,
+        maximumAllowedCDFError);
 
     return 0;
 
