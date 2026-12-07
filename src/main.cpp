@@ -61,13 +61,26 @@ int main() {
             normalCDF::abramowitzStegun,
             normalCDF::reference>(cdfInputs);
 
-    // $0.0001 per share is $0.01 for a 100-share contract.
+    // If each CDF evaluation has absolute error <= epsilon, the
+    // Black-Scholes call/put price error is conservatively bounded by:
+    //
+    //   epsilon * (spot * exp(-qT) + strike * exp(-rT)).
+    //
+    // We allow $0.0001 of price error per share, which is $0.01 for a
+    // standard 100-share contract. This is the engineering target,
+    // not a universal market requirement.
     constexpr double maximumAllowedPriceError = 0.0001;
 
-    // Conservative bound for the current generated workload:
-    // maximum spot 110 plus maximum strike 120.
+    // The current workload has spot <= 110, strike <= 120, and nonnegative
+    // rates/yields, so both discount factors are <= 1. Therefore the largest
+    // conservative pricing scale is 110 + 120 = 230.
     constexpr double maximumPricingScale = 230.0;
 
+    // Rearranging the price-error bound gives:
+    //
+    //   allowed CDF error = allowed price error / maximum pricing scale.
+    //
+    // For this workload the limit is approximately 4.35e-7.
     constexpr double maximumAllowedCDFError =
         maximumAllowedPriceError
         / maximumPricingScale;
