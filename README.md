@@ -2,6 +2,13 @@
 
 A C++17 benchmark laboratory for European Black-Scholes option pricing.
 
+## Normal CDF benchmark
+
+![Normal CDF implementation benchmark results](assets/cdf-benchmark-results.svg)
+
+Results are from a Release build on one machine and will vary by compiler,
+hardware, and system load.
+
 ## Build and run
 
 Run these commands from the repository root in PowerShell.

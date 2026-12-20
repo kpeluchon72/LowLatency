@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1132" height="280" viewBox="0 0 1132 280" role="img" aria-labelledby="title description">
+  <title id="title">Normal CDF benchmark results</title>
+  <desc id="description">Performance and accuracy comparison of ten normal CDF implementations.</desc>
+  <rect width="1132" height="280" fill="#181a1b"/>
+  <style>
+    text {
+      fill: #f2f2f2;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 16px;
+    }
+    .number { text-anchor: end; }
+  </style>
+
+  <g transform="translate(0 4)">
+    <text x="8" y="22">Function</text>
+    <text class="number" x="358" y="22">ns/eval</text>
+    <text class="number" x="495" y="22">M eval/s</text>
+    <text class="number" x="630" y="22">Speedup</text>
+    <text class="number" x="766" y="22">Max error</text>
+    <text class="number" x="900" y="22">Mean error</text>
+    <text class="number" x="1034" y="22">RMSE</text>
+    <text class="number" x="1124" y="22">Accepted</text>
+    <line x1="8" y1="39" x2="1124" y2="39" stroke="#d8d8d8" stroke-width="1" stroke-dasharray="4 3"/>
+
+    <g transform="translate(0 61)">
+      <text x="8">std::erfc reference</text><text class="number" x="358">12.19</text><text class="number" x="495">82.03</text><text class="number" x="630">1.00x</text><text class="number" x="766">0.000e+00</text><text class="number" x="900">0.000e+00</text><text class="number" x="1034">0.000e+00</text><text class="number" x="1124">yes</text>
+    </g>
+    <g transform="translate(0 83)">
+      <text x="8">Abramowitz-Stegun</text><text class="number" x="358">5.64</text><text class="number" x="495">177.30</text><text class="number" x="630">2.16x</text><text class="number" x="766">7.452e-08</text><text class="number" x="900">2.269e-08</text><text class="number" x="1034">3.455e-08</text><text class="number" x="1124">yes</text>
+    </g>
+    <g transform="translate(0 105)">
+      <text x="8">GELU tanh</text><text class="number" x="358">7.05</text><text class="number" x="495">141.79</text><text class="number" x="630">1.73x</text><text class="number" x="766">1.789e-04</text><text class="number" x="900">4.780e-05</text><text class="number" x="1034">7.954e-05</text><text class="number" x="1124">no</text>
+    </g>
+    <g transform="translate(0 127)">
+      <text x="8">Logistic</text><text class="number" x="358">3.96</text><text class="number" x="495">252.21</text><text class="number" x="630">3.07x</text><text class="number" x="766">9.486e-03</text><text class="number" x="900">2.851e-03</text><text class="number" x="1034">4.430e-03</text><text class="number" x="1124">no</text>
+    </g>
+    <g transform="translate(0 149)">
+      <text x="8">Lookup linear 256</text><text class="number" x="358">2.46</text><text class="number" x="495">406.77</text><text class="number" x="630">4.96x</text><text class="number" x="766">2.953e-05</text><text class="number" x="900">4.058e-06</text><text class="number" x="1034">8.370e-06</text><text class="number" x="1124">no</text>
+    </g>
+    <g transform="translate(0 171)">
+      <text x="8">Lookup linear 1024</text><text class="number" x="358">2.21</text><text class="number" x="495">453.19</text><text class="number" x="630">5.52x</text><text class="number" x="766">1.846e-06</text><text class="number" x="900">2.536e-07</text><text class="number" x="1034">5.231e-07</text><text class="number" x="1124">no</text>
+    </g>
+    <g transform="translate(0 193)">
+      <text x="8">Lookup linear 4096</text><text class="number" x="358">2.17</text><text class="number" x="495">461.61</text><text class="number" x="630">5.63x</text><text class="number" x="766">1.154e-07</text><text class="number" x="900">1.585e-08</text><text class="number" x="1034">3.270e-08</text><text class="number" x="1124">yes</text>
+    </g>
+    <g transform="translate(0 215)">
+      <text x="8">Piecewise polynomial</text><text class="number" x="358">4.46</text><text class="number" x="495">224.05</text><text class="number" x="630">2.73x</text><text class="number" x="766">4.551e-09</text><text class="number" x="900">7.513e-10</text><text class="number" x="1034">1.487e-09</text><text class="number" x="1124">yes</text>
+    </g>
+    <g transform="translate(0 237)">
+      <text x="8">Cody rational</text><text class="number" x="358">12.73</text><text class="number" x="495">78.58</text><text class="number" x="630">0.96x</text><text class="number" x="766">2.220e-16</text><text class="number" x="900">1.876e-17</text><text class="number" x="1034">4.326e-17</text><text class="number" x="1124">yes</text>
+    </g>
+    <g transform="translate(0 259)">
+      <text x="8">Cephes</text><text class="number" x="358">7.29</text><text class="number" x="495">137.25</text><text class="number" x="630">1.67x</text><text class="number" x="766">2.220e-16</text><text class="number" x="900">1.798e-17</text><text class="number" x="1034">4.248e-17</text><text class="number" x="1124">yes</text>
+    </g>
+  </g>
+</svg>
