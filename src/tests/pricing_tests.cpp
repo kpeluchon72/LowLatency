@@ -20,6 +20,21 @@ double outOfRangeTestCDF(double) {
     return 1.5;
 }
 
+template <auto CandidateFunction>
+bool candidateIsAccepted(
+    const std::vector<double>& inputs,
+    double maximumAllowedAbsoluteError) {
+
+    const CDFAccuracySummary accuracy =
+        measureCDFAccuracy<
+            CandidateFunction,
+            normalCDF::reference>(inputs);
+
+    return isCDFAccepted(
+        accuracy,
+        maximumAllowedAbsoluteError);
+}
+
 
 
 int main() {
@@ -411,6 +426,41 @@ int main() {
             outOfRangeAccuracy,
             maximumAllowedCDFError)) {
         std::cerr << "Out-of-range CDF should be rejected\n";
+        return 1;
+    }
+
+    if (!candidateIsAccepted<normalCDF::abramowitzStegun>(
+            cdfBenchmarkInputs,
+            maximumAllowedCDFError)
+        || !candidateIsAccepted<normalCDF::lookupLinear4096>(
+            cdfBenchmarkInputs,
+            maximumAllowedCDFError)
+        || !candidateIsAccepted<normalCDF::piecewisePolynomial>(
+            cdfBenchmarkInputs,
+            maximumAllowedCDFError)
+        || !candidateIsAccepted<normalCDF::codyRational>(
+            cdfBenchmarkInputs,
+            maximumAllowedCDFError)
+        || !candidateIsAccepted<normalCDF::cephes>(
+            cdfBenchmarkInputs,
+            maximumAllowedCDFError)) {
+        std::cerr << "Expected accurate CDF candidate was rejected\n";
+        return 1;
+    }
+
+    if (candidateIsAccepted<normalCDF::geluTanh>(
+            cdfBenchmarkInputs,
+            maximumAllowedCDFError)
+        || candidateIsAccepted<normalCDF::logistic>(
+            cdfBenchmarkInputs,
+            maximumAllowedCDFError)
+        || candidateIsAccepted<normalCDF::lookupLinear256>(
+            cdfBenchmarkInputs,
+            maximumAllowedCDFError)
+        || candidateIsAccepted<normalCDF::lookupLinear1024>(
+            cdfBenchmarkInputs,
+            maximumAllowedCDFError)) {
+        std::cerr << "Expected low-accuracy CDF candidate was accepted\n";
         return 1;
     }
 

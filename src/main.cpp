@@ -5,7 +5,35 @@
 
 #include <iomanip>
 #include <iostream>
+#include <string_view>
 #include <vector>
+
+template <auto CandidateFunction>
+void runCDFCandidate(
+    std::string_view name,
+    const std::vector<double>& inputs,
+    std::size_t timedRuns,
+    double referenceEvaluationsPerSecond,
+    double maximumAllowedCDFError) {
+
+    const std::vector<CDFBenchmarkSample> samples =
+        benchmarkCDF<CandidateFunction>(inputs, timedRuns);
+
+    const CDFBenchmarkSummary benchmark =
+        summarizeCDFSamples(samples);
+
+    const CDFAccuracySummary accuracy =
+        measureCDFAccuracy<
+            CandidateFunction,
+            normalCDF::reference>(inputs);
+
+    displayCDFComparison(
+        name,
+        benchmark,
+        accuracy,
+        referenceEvaluationsPerSecond,
+        maximumAllowedCDFError);
+}
 
 
 int main() {
@@ -48,17 +76,6 @@ int main() {
     const CDFAccuracySummary referenceAccuracy =
         measureCDFAccuracy<
             normalCDF::reference,
-            normalCDF::reference>(cdfInputs);
-
-    const std::vector<CDFBenchmarkSample> approximationSamples = 
-    benchmarkCDF<normalCDF::abramowitzStegun>(cdfInputs, 10);
-
-    const CDFBenchmarkSummary approximationBenchmark =
-        summarizeCDFSamples(approximationSamples);
-
-    const CDFAccuracySummary approximationAccuracy =
-        measureCDFAccuracy<
-            normalCDF::abramowitzStegun,
             normalCDF::reference>(cdfInputs);
 
     // If each CDF evaluation has absolute error <= epsilon, the
@@ -104,10 +121,48 @@ int main() {
         referenceBenchmark.medianEvaluationsPerSecond,
         maximumAllowedCDFError);
     
-    displayCDFComparison(
-        "Abramowitz-Stegun",
-        approximationBenchmark,
-        approximationAccuracy,
+    runCDFCandidate<normalCDF::abramowitzStegun>(
+        "Abramowitz-Stegun", cdfInputs, 10,
+        referenceBenchmark.medianEvaluationsPerSecond,
+        maximumAllowedCDFError);
+
+    runCDFCandidate<normalCDF::geluTanh>(
+        "GELU tanh", cdfInputs, 10,
+        referenceBenchmark.medianEvaluationsPerSecond,
+        maximumAllowedCDFError);
+
+    runCDFCandidate<normalCDF::logistic>(
+        "Logistic", cdfInputs, 10,
+        referenceBenchmark.medianEvaluationsPerSecond,
+        maximumAllowedCDFError);
+
+    runCDFCandidate<normalCDF::lookupLinear256>(
+        "Lookup linear 256", cdfInputs, 10,
+        referenceBenchmark.medianEvaluationsPerSecond,
+        maximumAllowedCDFError);
+
+    runCDFCandidate<normalCDF::lookupLinear1024>(
+        "Lookup linear 1024", cdfInputs, 10,
+        referenceBenchmark.medianEvaluationsPerSecond,
+        maximumAllowedCDFError);
+
+    runCDFCandidate<normalCDF::lookupLinear4096>(
+        "Lookup linear 4096", cdfInputs, 10,
+        referenceBenchmark.medianEvaluationsPerSecond,
+        maximumAllowedCDFError);
+
+    runCDFCandidate<normalCDF::piecewisePolynomial>(
+        "Piecewise polynomial", cdfInputs, 10,
+        referenceBenchmark.medianEvaluationsPerSecond,
+        maximumAllowedCDFError);
+
+    runCDFCandidate<normalCDF::codyRational>(
+        "Cody rational", cdfInputs, 10,
+        referenceBenchmark.medianEvaluationsPerSecond,
+        maximumAllowedCDFError);
+
+    runCDFCandidate<normalCDF::cephes>(
+        "Cephes", cdfInputs, 10,
         referenceBenchmark.medianEvaluationsPerSecond,
         maximumAllowedCDFError);
 
